@@ -1,0 +1,119 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "country",
+      "type": "pickString",
+      "description": "اختر الدولة",
+      "options": ["egypt", "uae", "kuwait", "qatar", "bahrain", "oman", "jordan", "iraq"],
+      "default": "egypt"
+    },
+    {
+      "id": "areaPath",
+      "type": "promptString",
+      "description": "مسار المنطقة (من أمر: اكتشاف المناطق)",
+      "default": "/egypt/restaurants/34/nasr-city"
+    },
+    {
+      "id": "jsonFile",
+      "type": "promptString",
+      "description": "مسار ملف JSON الناتج من الزحف",
+      "default": "output/talabat_egypt.json"
+    }
+  ],
+  "configurations": [
+    {
+      "name": "١) اكتشاف المناطق",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["areas", "--country", "${input:country}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "٢) زحف تجريبي (٢٠ مطعم)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": [
+        "scrape",
+        "--country", "${input:country}",
+        "--areas", "${input:areaPath}",
+        "--limit", "20"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "٣) زحف كامل (كل المناطق)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["scrape", "--country", "${input:country}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "٤) تقدير تكلفة الأرقام (بدون صرف)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["enrich", "${input:jsonFile}", "--estimate-only"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "٥) إضافة الأرقام (إثراء)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["enrich", "${input:jsonFile}"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "زحف بالمتصفح (لو الموقع محمي)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": [
+        "scrape",
+        "--country", "${input:country}",
+        "--browser",
+        "--limit", "20",
+        "--verbose"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "زحف من الصفر (تجاهل التقدم المحفوظ)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["scrape", "--country", "${input:country}", "--no-resume"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "تشغيل الاختبارات",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests/", "-v"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

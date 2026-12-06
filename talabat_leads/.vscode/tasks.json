@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "تثبيت المتطلبات",
+      "type": "shell",
+      "command": "python3 -m venv .venv && ./.venv/bin/pip install --upgrade pip && ./.venv/bin/pip install -r requirements.txt",
+      "windows": {
+        "command": "python -m venv .venv; .\\.venv\\Scripts\\pip install --upgrade pip; .\\.venv\\Scripts\\pip install -r requirements.txt"
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "تثبيت متصفح Playwright",
+      "type": "shell",
+      "command": "./.venv/bin/pip install playwright && ./.venv/bin/playwright install chromium",
+      "windows": {
+        "command": ".\\.venv\\Scripts\\pip install playwright; .\\.venv\\Scripts\\playwright install chromium"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "تشغيل الاختبارات",
+      "type": "shell",
+      "command": "./.venv/bin/python -m pytest tests/ -q",
+      "windows": { "command": ".\\.venv\\Scripts\\python -m pytest tests/ -q" },
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    }
+  ]
+}

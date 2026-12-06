@@ -1,0 +1,46 @@
+# ---- إعدادات الزحف ----
+country: egypt                 # egypt | uae | kuwait | qatar | bahrain | oman | jordan | iraq
+base_url: "https://www.talabat.com"
+
+# المناطق المستهدفة. سيبها فاضية عشان الأداة تكتشفها لوحدها من صفحة الدولة.
+areas: []
+# مثال:
+# areas:
+#   - "/egypt/restaurants/34/nasr-city"
+#   - "/egypt/restaurants/16/maadi"
+
+max_pages_per_area: 10         # أقصى عدد صفحات لكل منطقة
+max_restaurants: 0             # 0 = بلا حد
+
+# ---- الأدب مع السيرفر (مهم) ----
+respect_robots: true           # لا تغيّرها إلا لو عندك إذن كتابي من طلبات
+requests_per_second: 0.5       # نصف طلب في الثانية = طلب كل ثانيتين
+jitter_seconds: 1.0            # عشوائية إضافية لتفادي النمط الثابت
+max_retries: 4
+timeout_seconds: 30
+user_agent: "TalabatLeadsBot/1.0 (B2B partnership research; contact: you@example.com)"
+
+# ---- الاستئناف بعد الانقطاع ----
+resume: true                   # يحفظ التقدم ويكمل من حيث توقف
+
+# ---- المتصفح (لو الصفحات بتتحمّل بالجافاسكريبت) ----
+use_browser: false             # true يشغّل Playwright بدل requests
+browser_headless: true
+browser_wait_ms: 4000
+
+# ---- إثراء البيانات بأرقام الأعمال العامة ----
+enrich:
+  enabled: false
+  provider: google_places       # المصدر الرسمي المرخّص للأرقام
+  api_key_env: GOOGLE_MAPS_API_KEY
+  region: EG
+  language: ar
+  requests_per_second: 5
+  use_cache: true               # يمنع تكرار النداءات المدفوعة
+  cache_path: "output/places.cache.sqlite3"
+  cost_per_call_usd: 0.032      # للتقدير فقط — راجع تسعير جوجل الحالي
+
+# ---- المخرجات ----
+output_dir: "output"
+formats: ["csv", "xlsx"]
+group_chains: true             # يضيف ورقة تجميع السلاسل في ملف Excel
